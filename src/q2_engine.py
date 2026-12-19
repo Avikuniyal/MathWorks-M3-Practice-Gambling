@@ -1,11 +1,16 @@
 # Owner: Vicky | item 2.4 (+ 2.8 runs) | writes data/out/q2_sims.csv
-"""Item 2.4: Monte Carlo betting engine.
+"""Items 2.4 and 2.8: Monte Carlo betting engine (docs/Q2_DECISIONS.md).
 
-For every persona x segment, simulate 10,000 years of betting, bet by bet.
-yearly_result is the net dollars won (+) or lost (-) in one simulated year.
+For every persona x segment, simulate 10,000 bettor-years, bet by bet.
+yearly_result is the net dollars won (+) or lost (-), handle is the total
+dollars staked and n_bets is the number of bets in that year.
 
-    python src/q2_engine.py          run and write data/out/q2_sims.csv
-    python src/q2_engine.py --test   run the tests
+The parent persona also gets one run per kid fraction w (item 2.8), with
+segment names like heavy_kid_w0.25. w = 0 is the plain "heavy" row.
+
+    python src/q2_engine.py                   run and write data/out/q2_sims.csv
+    python -m pytest src/q2_engine.py         run the tests
+    python src/q2_engine.py --test            same tests, without pytest
 """
 import sys
 import tempfile
@@ -14,80 +19,105 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from constants import SEED, STRAIGHT_EDGE
+from constants import SEED
 
 ROOT = Path(__file__).resolve().parents[1]
 N_SIMS = 10_000
 
-# -110 line: risk $110 to win $100, so a $1 straight bet profits 100/110.
+# -110 line: risk $110 to win $100, so a winning $1 bet profits 100/110.
 STRAIGHT_PAYOUT = 100 / 110
-# Every leg (and every straight bet) is a fair coin flip. The house edge comes
-# only from the payout: 1 - 0.5 * (1 + 100/110) = 4.55%.
-LEG_WIN_PROB = 0.5
-# Segment added by item 2.8. The child stakes a parent's money, so it only
-# makes sense for personas with kids.
-KID_SEGMENT = "kid_on_parent"
+# Decision 7: a straight bet wins with p = 0.4968, which reproduces the 5.16%
+# non-parlay hold in Illinois 2025. (constants.STRAIGHT_EDGE is the older
+# fair-coin figure and is deliberately not used here.)
+STRAIGHT_WIN_PROB = 0.4968
+# Decision 7: every parlay has 5 legs (the reported median and average), each
+# an independent fair coin, so it wins 1/32 of the time.
+PARLAY_LEGS = 5
+PARLAY_WIN_PROB = 0.5 ** PARLAY_LEGS
+# The usual parlay payout: (21/11)^5 - 1 = 24.36 per $1, a 20.75% edge.
+PARLAY_PAYOUT = (1 + STRAIGHT_PAYOUT) ** PARLAY_LEGS - 1
+# Decision 11: bettors in the same segment differ. Without this spread the
+# share of losses coming from the heaviest bettors is unrealistically small.
+SIGMA_STAKE = 1.0      # L, the per-bettor stake factor
+SIGMA_ACTIVITY = 1.1   # M, the per-bettor activity factor
+# Decision 9: teen picks use the 18-34 male parlay share.
+KID_PARLAY_SHARE = 0.357
+KID_WEIGHTS = [0.25, 0.5, 0.75, 1.0]
+# Decision 9 applies to the parent-of-a-teen persona only. The other personas
+# with kids are not used, because q1_personas.csv does not give the kids' ages.
+PARENT_PREFIX = "Parent of teen"
 
 
-def draw_legs(n_bets: int, avg_legs: float, rng: np.random.Generator):
-    """Number of legs for each of n_bets parlays, averaging avg_legs."""
-    # Legs must be whole numbers, so mix floor and ceil: avg_legs = 5.8 means
-    # 6 legs 80% of the time and 5 legs 20% of the time.
-    low = int(np.floor(avg_legs))
-    return low + (rng.random(n_bets) < avg_legs - low)
+def lognormal_mean1(sigma: float, size: int, rng: np.random.Generator):
+    """Positive random factors that average 1."""
+    # A lognormal has mean exp(mu + sigma^2 / 2), so mu = -sigma^2 / 2 gives 1.
+    # The spread then changes who loses, not the average loss.
+    return rng.lognormal(-sigma ** 2 / 2, sigma, size)
 
 
-def bet_profits(n_bets: int, parlay_share: float, avg_legs: float,
-                rng: np.random.Generator):
+def bet_profits(n_bets: int, parlay_share: float, rng: np.random.Generator):
     """Profit per $1 staked for each of n_bets independent bets."""
-    # Each bet is a parlay with probability parlay_share, else a straight bet.
-    # A straight bet is treated as a parlay with one leg: same odds and payout.
-    legs = np.ones(n_bets, dtype=int)
     is_parlay = rng.random(n_bets) < parlay_share
-    legs[is_parlay] = draw_legs(is_parlay.sum(), avg_legs, rng)
-    # All n legs must win (p = 0.5^n). Profit is (1 + 100/110)^n - 1, the usual
-    # parlay payout with legs assumed independent. Otherwise the $1 is lost.
-    won = rng.random(n_bets) < LEG_WIN_PROB ** legs
-    return np.where(won, (1 + STRAIGHT_PAYOUT) ** legs - 1, -1.0)
+    win_prob = np.where(is_parlay, PARLAY_WIN_PROB, STRAIGHT_WIN_PROB)
+    payout = np.where(is_parlay, PARLAY_PAYOUT, STRAIGHT_PAYOUT)
+    # A losing bet loses the whole $1 stake.
+    return np.where(rng.random(n_bets) < win_prob, payout, -1.0)
 
 
-def simulate_years(bets_per_year: float, stake: float, parlay_share: float,
-                   avg_legs: float, rng: np.random.Generator, n_sims: int = N_SIMS):
-    """Net result in dollars for each of n_sims simulated years."""
-    # Poisson: bets arrive independently at a steady average rate, so the count
-    # varies from year to year around bets_per_year.
-    counts = rng.poisson(bets_per_year, n_sims)
-    profits = bet_profits(counts.sum(), parlay_share, avg_legs, rng)
-    year_of_bet = np.repeat(np.arange(n_sims), counts)
-    # Flat stake: the same amount every bet, with no chasing losses and no
-    # stopping when money runs out. A year's loss can therefore exceed
-    # disposable income, which is what the debt-risk metric (3.2) counts.
-    return stake * np.bincount(year_of_bet, weights=profits, minlength=n_sims)
+def simulate_bettor_years(bets_per_year: float, base_stake: float,
+                          parlay_share: float, rng: np.random.Generator,
+                          n_sims: int = N_SIMS, sigma_stake: float = SIGMA_STAKE,
+                          sigma_activity: float = SIGMA_ACTIVITY):
+    """Arrays (yearly_result, handle, n_bets), one entry per bettor-year.
+
+    base_stake is the stake per bet before the bettor's own factor L.
+    """
+    # L and M are drawn once per bettor-year and are independent.
+    stakes = base_stake * lognormal_mean1(sigma_stake, n_sims, rng)
+    activity = lognormal_mean1(sigma_activity, n_sims, rng)
+    # Poisson: bets arrive independently at this bettor's own average rate.
+    n_bets = rng.poisson(bets_per_year * activity)
+    profits = bet_profits(n_bets.sum(), parlay_share, rng)
+    year_of_bet = np.repeat(np.arange(n_sims), n_bets)
+    # A bettor stakes the same amount all year: no chasing losses and no
+    # stopping when money runs out, so losses can exceed disposable income.
+    results = stakes * np.bincount(year_of_bet, weights=profits, minlength=n_sims)
+    return results, stakes * n_bets, n_bets
 
 
-def simulate_all(personas: pd.DataFrame, params: pd.DataFrame,
-                 n_sims: int = N_SIMS, seed: int = SEED):
-    """q2_sims table: every persona x segment, n_sims rows each."""
+def simulate_all(personas: pd.DataFrame, participation: pd.DataFrame,
+                 params: pd.DataFrame, n_sims: int = N_SIMS, seed: int = SEED):
+    """q2_sims table: every persona x segment, plus the parent's kid runs."""
+    # Each persona's parlay share comes from its age and sex (Decision 6).
+    parlay_shares = participation.set_index("label")["parlay_share"]
     tables = []
     for i, persona in enumerate(personas.itertuples(index=False)):
+        own_share = parlay_shares.loc[persona.label]  # KeyError if missing
+        weights = [0.0]
+        if persona.label.startswith(PARENT_PREFIX):
+            weights += KID_WEIGHTS
         for j, seg in enumerate(params.itertuples(index=False)):
-            if seg.segment == KID_SEGMENT and persona.kids == 0:
-                continue
-            # One random stream per cell, so adding a segment at the end of
-            # q2_params.csv does not change the other cells' results.
-            rng = np.random.default_rng([seed, i, j])
-            # Stake scales with disposable income. Someone with none (or
-            # negative) is assumed to stake nothing, not a negative amount.
-            stake = seg.stake_frac_of_di * max(persona.disposable, 0)
-            results = simulate_years(seg.bets_per_year, stake, seg.parlay_share,
-                                     seg.avg_legs, rng, n_sims)
-            tables.append(pd.DataFrame({
-                "label": persona.label,
-                "segment": seg.segment,
-                "sim_id": np.arange(1, n_sims + 1),
-                # Round to cents. Adding 0.0 turns -0.0 into 0.0.
-                "yearly_result": results.round(2) + 0.0,
-            }))
+            # Decision 1: stake scales with household income (salary), not
+            # disposable income, which can be zero or negative.
+            base_stake = seg.base_frac * persona.salary * seg.stake_mult
+            for w in weights:
+                # The same random stream for every w: L, M, the bet count and
+                # the handle match, so differences come from the picks alone.
+                rng = np.random.default_rng([seed, i, j])
+                # A fraction w of bets are the teen's picks. Money, frequency
+                # and stake stay the parent's.
+                share = (1 - w) * own_share + w * KID_PARLAY_SHARE
+                results, handle, n_bets = simulate_bettor_years(
+                    seg.bets_per_year, base_stake, share, rng, n_sims)
+                tables.append(pd.DataFrame({
+                    "label": persona.label,
+                    "segment": seg.segment if w == 0 else f"{seg.segment}_kid_w{w}",
+                    "sim_id": np.arange(1, n_sims + 1),
+                    # Round to cents. Adding 0.0 turns -0.0 into 0.0.
+                    "yearly_result": results.round(2) + 0.0,
+                    "handle": handle.round(2),
+                    "n_bets": n_bets,
+                }))
     return pd.concat(tables, ignore_index=True)
 
 
@@ -98,77 +128,88 @@ def input_path(name: str, root: Path = ROOT):
 
 
 def main(root: Path = ROOT, n_sims: int = N_SIMS):
-    """Read personas and params, simulate, write data/out/q2_sims.csv."""
-    personas_file = input_path("q1_personas.csv", root)
-    params_file = input_path("q2_params.csv", root)
-    sims = simulate_all(pd.read_csv(personas_file), pd.read_csv(params_file), n_sims)
+    """Read the three inputs, simulate, write data/out/q2_sims.csv."""
+    files = [input_path(name, root) for name in
+             ("q1_personas.csv", "q2_participation.csv", "q2_params.csv")]
+    sims = simulate_all(*[pd.read_csv(f) for f in files], n_sims=n_sims)
     out_file = root / "data" / "out" / "q2_sims.csv"
     sims.to_csv(out_file, index=False)
     # Print the sources so nobody mistakes a stub run for the real one.
-    print(f"personas: {personas_file.relative_to(root)}")
-    print(f"params:   {params_file.relative_to(root)}")
+    for f in files:
+        print(f"read {f.relative_to(root)}")
     print(f"wrote {len(sims):,} rows to {out_file.relative_to(root)}")
-    print(sims.groupby(["label", "segment"], sort=False)["yearly_result"]
-          .mean().round(2).to_string())
+    print(sims.groupby(["label", "segment"], sort=False)
+          [["yearly_result", "handle", "n_bets"]].mean().round(1).to_string())
 
 
 # ---------------------------------------------------------------- tests
 
-def test_draw_legs():
-    rng = np.random.default_rng(SEED)
-    assert set(draw_legs(1000, 3, rng)) == {3}
-    mixed = draw_legs(100_000, 5.8, rng)
-    assert set(mixed) == {5, 6}
-    assert abs(mixed.mean() - 5.8) < 0.01
+def test_lognormal_mean1():
+    draws = lognormal_mean1(1.0, 1_000_000, np.random.default_rng(SEED))
+    assert abs(draws.mean() - 1) < 0.01
+    # Median is exp(-1/2) = 0.6065.
+    assert abs(np.median(draws) - 0.6065) < 0.005
+    assert np.all(lognormal_mean1(0, 3, np.random.default_rng(SEED)) == 1)
 
 
 def test_straight_bet_expected_profit():
-    profits = bet_profits(1_000_000, 0.0, 3, np.random.default_rng(SEED))
-    # 0.5 * 100/110 - 0.5 = -1/22 = -0.04545
-    assert abs(profits.mean() - (-0.0455)) < 0.004
-    assert abs(-profits.mean() - STRAIGHT_EDGE) < 0.004
+    profits = bet_profits(1_000_000, 0.0, np.random.default_rng(SEED))
+    # 0.4968 * 21/11 - 1 = -0.0516
+    assert abs(profits.mean() - (-0.0516)) < 0.004
+    assert np.allclose(np.unique(profits), [-1.0, 0.90909], atol=0.001)
 
 
 def test_parlay_expected_profit():
-    profits = bet_profits(1_000_000, 1.0, 3, np.random.default_rng(SEED))
-    # 0.9545^3 - 1 = -0.130
-    assert abs(profits.mean() - (-0.130)) < 0.01
-    # Three legs pay (21/11)^3 - 1 = 9261/1331 - 1 = 5.958 per $1.
-    assert np.allclose(np.unique(profits), [-1.0, 5.958], atol=0.001)
+    profits = bet_profits(1_000_000, 1.0, np.random.default_rng(SEED))
+    # (21/22)^5 - 1 = -0.2075. One standard error is 0.0044.
+    assert abs(profits.mean() - (-0.2075)) < 0.015
+    assert np.allclose(np.unique(profits), [-1.0, 24.359], atol=0.001)
+    # The exact expectation, free of simulation noise.
+    assert abs(PARLAY_WIN_PROB * (PARLAY_PAYOUT + 1) - 1 - (-0.2075)) < 0.0001
 
 
-def test_simulate_years():
+def test_simulate_bettor_years():
     rng = np.random.default_rng(SEED)
-    results = simulate_years(100, 10.0, 0.0, 3, rng, n_sims=20_000)
-    assert len(results) == 20_000
-    # 100 bets * $10 * -1/22 = -$45.45. Standard error of the mean is about $0.67.
-    assert abs(results.mean() - (-45.45)) < 3
-    assert np.all(simulate_years(0, 10.0, 0.3, 3, rng, n_sims=5) == 0)
+    results, handle, n_bets = simulate_bettor_years(
+        100, 10.0, 0.0, rng, n_sims=20_000, sigma_stake=0, sigma_activity=0)
+    assert np.allclose(handle, 10 * n_bets)
+    assert abs(n_bets.mean() - 100) < 0.5
+    # $1000 handle * -0.0516 = -$51.6. Standard error is about $0.67.
+    assert abs(results.mean() - (-51.6)) < 3
+    # With the spread switched on the average handle is still $1000, but the
+    # bet counts vary far more than Poisson alone (standard deviation 10).
+    _, handle, n_bets = simulate_bettor_years(100, 10.0, 0.0, rng, n_sims=100_000)
+    assert abs(handle.mean() - 1000) < 40
+    assert n_bets.std() > 100
 
 
 def _toy_inputs():
-    personas = pd.DataFrame({"label": ["no kids", "parent"], "kids": [0, 2],
-                             "disposable": [1000, -500]})
-    params = pd.DataFrame({"segment": ["casual", KID_SEGMENT],
-                           "bets_per_year": [10, 10],
-                           "stake_frac_of_di": [0.01, 0.01],
-                           "parlay_share": [0.0, 0.0], "avg_legs": [3, 3]})
-    return personas, params
+    personas = pd.DataFrame({"label": ["Adult", "Parent of teen X"],
+                             "salary": [1000, 2000]})
+    participation = pd.DataFrame({"label": ["Parent of teen X", "Adult"],
+                                  "parlay_share": [0.2, 0.0]})
+    params = pd.DataFrame({"segment": ["heavy"], "bets_per_year": [20],
+                           "stake_mult": [1.5], "base_frac": [0.01]})
+    return personas, participation, params
 
 
 def test_simulate_all():
-    sims = simulate_all(*_toy_inputs(), n_sims=50)
-    assert list(sims.columns) == ["label", "segment", "sim_id", "yearly_result"]
-    # 2 personas x casual, plus the kid segment for the parent only = 3 cells.
-    assert len(sims) == 150
-    assert KID_SEGMENT not in set(sims[sims.label == "no kids"].segment)
-    # Negative disposable income means a $0 stake.
-    assert (sims[sims.label == "parent"].yearly_result == 0).all()
-    # Stake is 0.01 * 1000 = $10, so every result is a multiple of $10/11:
-    # a win is +100/11 and a loss is -110/11.
-    elevenths = sims[sims.label == "no kids"].yearly_result * 11 / 10
-    assert np.allclose(elevenths, elevenths.round(), atol=0.01)
-    assert sims.equals(simulate_all(*_toy_inputs(), n_sims=50))
+    sims = simulate_all(*_toy_inputs(), n_sims=2000)
+    assert list(sims.columns) == ["label", "segment", "sim_id", "yearly_result",
+                                  "handle", "n_bets"]
+    # Adult: 1 run. Parent: 1 base run + 4 kid runs.
+    assert len(sims) == 6 * 2000
+    assert set(sims[sims.label == "Adult"].segment) == {"heavy"}
+    parent = sims[sims.label == "Parent of teen X"]
+    base = parent[parent.segment == "heavy"]
+    kid = parent[parent.segment == "heavy_kid_w1.0"]
+    # Picks change the results but not the number of bets or the money staked.
+    assert np.array_equal(base.n_bets, kid.n_bets)
+    assert np.array_equal(base.handle, kid.handle)
+    assert not np.array_equal(base.yearly_result, kid.yearly_result)
+    # Adult average handle: 0.01 * $1000 * 1.5 = $15 per bet * 20 bets = $300.
+    assert abs(sims[sims.label == "Adult"].handle.mean() - 300) < 40
+    assert sims.equals(simulate_all(*_toy_inputs(), n_sims=2000))
 
 
 def test_input_path():
@@ -185,12 +226,12 @@ def test_main():
         root = Path(tmp)
         (root / "data" / "out").mkdir(parents=True)
         (root / "data" / "stubs").mkdir()
-        personas, params = _toy_inputs()
-        personas.to_csv(root / "data" / "stubs" / "q1_personas.csv", index=False)
-        params.to_csv(root / "data" / "stubs" / "q2_params.csv", index=False)
+        names = ["q1_personas.csv", "q2_participation.csv", "q2_params.csv"]
+        for name, table in zip(names, _toy_inputs()):
+            table.to_csv(root / "data" / "stubs" / name, index=False)
         main(root, n_sims=4)
-        # 3 cells x 4 years
-        assert len(pd.read_csv(root / "data" / "out" / "q2_sims.csv")) == 12
+        # 6 runs x 4 years
+        assert len(pd.read_csv(root / "data" / "out" / "q2_sims.csv")) == 24
 
 
 if __name__ == "__main__":
