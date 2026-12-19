@@ -1,0 +1,16 @@
+M3 2026 Online Gambling - Python version (port of Karthik's R model; numbers match R exactly for Q1, simulations match within random noise)
+
+1. Put these .py files in C:\Users\bsupp\Downloads\lets_go_gambling_csv\ (the project folder that holds the inner lets_go_gambling_csv data folder and bls_ce_2024_essentials_by_income_quintile.csv).
+2. Check config.py: Q1_DATA and Q2_DATA must point at your two data folders.
+3. In the VS Code terminal:  pip install -r requirements.txt
+4. Run everything:  python run_all.py   (or run any single script)
+
+Files
+- config.py          paths, random seed, number of simulations
+- q1_model.py        disposable_income() for any person + the 5 US personas (items 1.1-1.3, 1.7)
+- q1_extras.py       1.4 power law, 1.5 Monte Carlo (ZIP rent + employer premium), 1.6 BLS validation, 1.8 OECD scale, 1.9 tornado
+- q1_uk.py           UK Manchester persona (1.10)
+- q2_us.py           2.1 identity, 2.2 groups, 2.3 tiers, 2.4 simulation + Poisson, bet-size sensitivity, 2.6 parlays, 2.7 validation, 2.8 kids-on-parent-accounts
+- q2_uk.py           UK average loss, NatCen 3 tiers, GSGB participation by sex and age (2.11 partial)
+- q3_debt_risk.py    3.1/3.2 chance of ending the year in debt, no bet vs casual vs heavy + figure
+- run_all.py         runs all of the above in order
