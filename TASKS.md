@@ -13,7 +13,7 @@ CSV exists, read its stub from `data/stubs/`.
 | Vicky | 2.4 bet engine; then 2.8 and 2.7 from Avik's designs | Nothing | `src/q2_engine.py`, `src/q2_validate.py` |
 | Anirudh | 3.1 to 3.5 metrics and every figure | Figure captions only (Karthik edits them) | `src/q3_metrics.py`, `figures/` |
 
-Only Avik and Karthik write paper text.
+Paper writing: Avik and Karthik write the core sections; Anirudh writes the AI statement and Q3 results; Vicky does structure, references, appendix and checks. Full split in "Paper plan" below.
 
 ## Task details, in order
 
@@ -64,6 +64,50 @@ Write `data/out/q3_metrics.csv` (label, segment, metric, value) and save every c
 
 ## Q2 decisions
 All final, with sources, in `docs/Q2_DECISIONS.md`.
+
+## Paper plan (section by section, in paper order)
+Write in the shared doc. Every number comes from `docs/Q2_DECISIONS.md` or a CSV in `data/out/`, never from memory.
+Each Q section uses the same skeleton: restatement, assumptions table (assumption + justification + source), variables table, model, results, validation, sensitivity, strengths and weaknesses.
+
+| # | Section | Owner | What goes in it | Length |
+| --- | --- | --- | --- | --- |
+| 0 | Statement of AI use (before the exec summary) | Anirudh drafts, Avik signs off | Which tools, for what (code generation, data lookup), and that every modeling decision and all text are the team's | under 1 page |
+| 1 | Executive summary | Avik + Karthik, written LAST (4:30) | One paragraph per question: approach in one line, headline number(s), one caveat. Q1 disposable income range across personas; Q2 average loss $719 and the persona spread; Q3 headline + perception gap (about 24% end the year up vs 39% who think they win) | 1 page |
+| 2 | Table of contents | Vicky | Headings + page numbers, updated at the end | |
+| 3 | Global definitions and assumptions | Karthik | Disposable vs discretionary income (prompt means discretionary); "bettor" = past-year legal online bettor; year = 2025 dollars; personas listed once | half page |
+| Q1.1 | Q1 restatement | Karthik | What "disposable income" means here and what the model outputs | 3-4 lines |
+| Q1.2 | Q1 assumptions table | Karthik | Tax rules, BLS essentials, OECD equivalence scale, elasticity, each with a source | |
+| Q1.3 | Q1 variables table | Vicky (copies from Karthik's code) | Symbol, meaning, units | |
+| Q1.4 | Q1 model | Karthik | Tax function, essentials by age, equivalence scale formula, elasticity fit (equations shown) | |
+| Q1.5 | Q1 results | Karthik | Persona table + one figure (Anirudh) | |
+| Q1.6-1.8 | Q1 validation, sensitivity, strengths/weaknesses | Karthik | Equivalized check vs BLS; what moves the answer most | |
+| Q2.1 | Q2 restatement | Avik | Yearly gain or loss for one person from demographics and risk tolerance; "risk tolerance" = frequency segment + stake spread | 3-4 lines |
+| Q2.2 | Q2 assumptions table | Avik | Decisions 1-11 from Q2_DECISIONS.md, one row each: assumption, justification, source | |
+| Q2.3 | Q2 variables table | Vicky (copies from Q2_DECISIONS.md) | p_bettor, segment shares, bets/yr, stake_mult, b, L, M, parlay share, p_win, legs | |
+| Q2.4 | Q2 model | Avik | Participation, segments, stake equation, bet outcomes (edge derivations), calibration of b, Monte Carlo setup | |
+| Q2.5 | Q2 results | Avik | Expected loss and spread per persona, P(finish the year up), one distribution figure (Anirudh) | |
+| Q2.6 | Q2 validation | Avik | V1-V5 table: target, pass band, result, pass/fail, one line on any failure | |
+| Q2.7 | Q2 sensitivity | Avik | Tornado or table: sigma_L 1.6, heavy 68 days, legs 4/6, parlay share 29/35%, stake_mult 1/1.9, offshore case | |
+| Q2.8 | Kid-picks extension | Avik | Parent persona, w sweep, edge rise (+13% or +31% depending on persona age), pi sweep for the population | |
+| Q2.9 | Q2 strengths and weaknesses | Karthik | Limitations list from Q2_DECISIONS.md | |
+| Q3.1 | Q3 restatement + metric choice | Avik | Why these metrics measure "impact" | 3-4 lines |
+| Q3.2 | Q3 assumptions | Karthik | Return rate for lost wealth, horizon, debt-risk definition | |
+| Q3.3 | Q3 metrics defined | Anirudh | 3.1-3.5 metrics with formulas (loss % of DI, debt risk, FV formula, vs entertainment spending, perception gap) | |
+| Q3.4 | Q3 results | Anirudh drafts, Karthik edits | Numbers from q3_metrics.csv, figures + captions | |
+| Q3.5 | Q3 sensitivity | Anirudh | r and horizon for lost wealth; offshore case | |
+| Q3.6 | Q3 strengths and weaknesses | Karthik | | |
+| 4 | Conclusion | Karthik | What the three answers say together, 1 paragraph | |
+| 5 | References | Vicky | Every url in model_inputs.csv + Q2_DECISIONS.md sources, one consistent style, numbered in order of first use | |
+| 6 | Code appendix | Vicky | Each src file, labeled | |
+| - | All figures and their captions | Anirudh | Every figure: number, title, axis units, one-sentence caption saying what to notice | |
+| - | Figure/table placement + numbering | Vicky | Every figure and table numbered, referenced in the text at least once | |
+| - | Number check | Vicky | Every number in the text matches the CSV or Q2_DECISIONS.md; list mismatches for the section owner | |
+| - | Final read | Avik | One pass for consistency and length | |
+
+### Order today
+1. Now: Avik Q2.1-Q2.4 and Q2.8; Karthik Q1 + section 3; Anirudh section 0 + Q3.3; Vicky Q1.3, Q2.3, references.
+2. When q2_sims.csv is real: Avik Q2.5-Q2.7; Anirudh Q3.4-Q3.5 + figures.
+3. 4:30: exec summary (Avik + Karthik). Vicky: placement, numbering, number check, TOC.
 
 ## Shared CSV contracts (fixed)
 
