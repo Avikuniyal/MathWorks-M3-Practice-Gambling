@@ -82,16 +82,16 @@ Each Q section uses the same skeleton: restatement, assumptions table (assumptio
 | Q1.5 | Q1 results | Karthik | Persona table + one figure (Anirudh) | |
 | Q1.6-1.8 | Q1 validation, sensitivity, strengths/weaknesses | Karthik | Equivalized check vs BLS; what moves the answer most | |
 | Q2.1 | Q2 restatement | Avik | Yearly gain or loss for one person from demographics and risk tolerance; "risk tolerance" = frequency segment + stake spread | 3-4 lines |
-| Q2.2 | Q2 assumptions table | Avik | Decisions 1-11 from Q2_DECISIONS.md, one row each: assumption, justification, source | |
+| Q2.2 | Q2 assumptions table | Karthik | Decisions 1-11 from Q2_DECISIONS.md, one row each: assumption, justification, source | |
 | Q2.3 | Q2 variables table | Vicky (copies from Q2_DECISIONS.md) | p_bettor, segment shares, bets/yr, stake_mult, b, L, M, parlay share, p_win, legs | |
 | Q2.4 | Q2 model | Avik | Participation, segments, stake equation, bet outcomes (edge derivations), calibration of b, Monte Carlo setup | |
 | Q2.5 | Q2 results | Avik | Expected loss and spread per persona, P(finish the year up), one distribution figure (Anirudh) | |
 | Q2.6 | Q2 validation | Avik | V1-V5 table: target, pass band, result, pass/fail, one line on any failure | |
 | Q2.7 | Q2 sensitivity | Avik | Tornado or table: sigma_L 1.6, heavy 68 days, legs 4/6, parlay share 29/35%, stake_mult 1/1.9, offshore case | |
 | Q2.8 | Kid-picks extension | Avik | Parent persona, w sweep, edge rise (+13% or +31% depending on persona age), pi sweep for the population | |
-| Q2.9 | Q2 strengths and weaknesses | Karthik | Limitations list from Q2_DECISIONS.md | |
+| Q2.9 | Q2 strengths and weaknesses | Avik | Limitations list from Q2_DECISIONS.md | |
 | Q3.1 | Q3 restatement + metric choice | Avik | Why these metrics measure "impact" | 3-4 lines |
-| Q3.2 | Q3 assumptions | Karthik | Return rate for lost wealth, horizon, debt-risk definition | |
+| Q3.2 | Q3 assumptions | Avik | Return rate for lost wealth, horizon, debt-risk definition | |
 | Q3.3 | Q3 metrics defined | Anirudh | 3.1-3.5 metrics with formulas (loss % of DI, debt risk, FV formula, vs entertainment spending, perception gap) | |
 | Q3.4 | Q3 results | Anirudh drafts, Karthik edits | Numbers from q3_metrics.csv, figures + captions | |
 | Q3.5 | Q3 sensitivity | Anirudh | r and horizon for lost wealth; offshore case | |
@@ -102,10 +102,15 @@ Each Q section uses the same skeleton: restatement, assumptions table (assumptio
 | - | All figures and their captions | Anirudh | Every figure: number, title, axis units, one-sentence caption saying what to notice | |
 | - | Figure/table placement + numbering | Vicky | Every figure and table numbered, referenced in the text at least once | |
 | - | Number check | Vicky | Every number in the text matches the CSV or Q2_DECISIONS.md; list mismatches for the section owner | |
-| - | Final read | Avik | One pass for consistency and length | |
+| - | Final read (swap) | Avik reads Karthik's sections, Karthik reads Avik's | Consistency, length, every claim has a number or source | |
+
+### Writing balance (Avik vs Karthik, rough pages)
+- **Avik (~6.7):** Q2.1, Q2.4 model (2), Q2.5 results (1), Q2.6 validation, Q2.7 sensitivity, Q2.8 kid extension, Q2.9, Q3.1, Q3.2, half the exec summary.
+- **Karthik (~6.3):** section 3, all of Q1 (~3.7), Q2.2 assumptions table (1), Q3.6, conclusion, edits Anirudh's Q3.4, half the exec summary.
+If one of you runs ahead by more than a section, take the next unstarted row from the other's list.
 
 ### Order today
-1. Now: Avik Q2.1-Q2.4 and Q2.8; Karthik Q1 + section 3; Anirudh section 0 + Q3.3; Vicky Q1.3, Q2.3, references.
+1. Now: Avik Q2.1, Q2.4, Q2.8, Q3.1-Q3.2; Karthik Q1 + section 3 + Q2.2; Anirudh section 0 + Q3.3; Vicky Q1.3, Q2.3, references.
 2. When q2_sims.csv is real: Avik Q2.5-Q2.7; Anirudh Q3.4-Q3.5 + figures.
 3. 4:30: exec summary (Avik + Karthik). Vicky: placement, numbering, number check, TOC.
 
