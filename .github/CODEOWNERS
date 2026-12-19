@@ -1,11 +1,11 @@
 # Last matching line wins, so general rules go first.
 
 # Shared files: everyone reviews
-*                          @Avikuniyal @KARTHIK_GH @ANIRUDH_GH @SRIHAAS_GH
-README.md                  @Avikuniyal @KARTHIK_GH @ANIRUDH_GH @SRIHAAS_GH
-src/constants.py           @Avikuniyal @KARTHIK_GH @ANIRUDH_GH @SRIHAAS_GH
-data/stubs/                @Avikuniyal @KARTHIK_GH @ANIRUDH_GH @SRIHAAS_GH
-data/raw/                  @Avikuniyal @KARTHIK_GH @ANIRUDH_GH @SRIHAAS_GH
+*                          @Avikuniyal @KARTHIK_GH @ANIRUDH_GH @edwart2cAKE
+README.md                  @Avikuniyal @KARTHIK_GH @ANIRUDH_GH @edwart2cAKE
+src/constants.py           @Avikuniyal @KARTHIK_GH @ANIRUDH_GH @edwart2cAKE
+data/stubs/                @Avikuniyal @KARTHIK_GH @ANIRUDH_GH @edwart2cAKE
+data/raw/                  @Avikuniyal @KARTHIK_GH @ANIRUDH_GH @edwart2cAKE
 
 # Karthik
 src/q1_personas.py         @KARTHIK_GH
@@ -24,4 +24,4 @@ data/out/q3_metrics.csv    @ANIRUDH_GH
 figures/                   @ANIRUDH_GH
 
 # Srihaas
-paper/                     @SRIHAAS_GH
+paper/                     @edwart2cAKE
