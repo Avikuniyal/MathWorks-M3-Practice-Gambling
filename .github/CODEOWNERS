@@ -1,27 +1,32 @@
 # Last matching line wins, so general rules go first.
 
 # Shared files: everyone reviews
-*                          @Avikuniyal @KARTHIK_GH @ANIRUDH_GH @edwart2cAKE
-README.md                  @Avikuniyal @KARTHIK_GH @ANIRUDH_GH @edwart2cAKE
-src/constants.py           @Avikuniyal @KARTHIK_GH @ANIRUDH_GH @edwart2cAKE
-data/stubs/                @Avikuniyal @KARTHIK_GH @ANIRUDH_GH @edwart2cAKE
-data/raw/                  @Avikuniyal @KARTHIK_GH @ANIRUDH_GH @edwart2cAKE
-
-# Karthik
-src/q1_personas.py         @KARTHIK_GH
-src/q2_engine.py           @KARTHIK_GH
-data/out/q1_personas.csv   @KARTHIK_GH
-data/out/q2_sims.csv       @KARTHIK_GH
+*                              @Avikuniyal @KARTHIK_GH @ANIRUDH_GH @VICKY_GH
+README.md                      @Avikuniyal @KARTHIK_GH @ANIRUDH_GH @VICKY_GH
+TASKS.md                       @Avikuniyal @KARTHIK_GH @ANIRUDH_GH @VICKY_GH
+CLAUDE.md                      @Avikuniyal @KARTHIK_GH @ANIRUDH_GH @VICKY_GH
+src/constants.py               @Avikuniyal @KARTHIK_GH @ANIRUDH_GH @VICKY_GH
+data/stubs/                    @Avikuniyal @KARTHIK_GH @ANIRUDH_GH @VICKY_GH
+data/raw/                      @Avikuniyal @KARTHIK_GH @ANIRUDH_GH @VICKY_GH
 
 # Avik
-src/q2_params.py           @Avikuniyal
-src/q2_validate.py         @Avikuniyal
-data/out/q2_params.csv     @Avikuniyal
+src/q2_params.py               @Avikuniyal
+data/out/q2_params.csv         @Avikuniyal
+data/out/q2_participation.csv  @Avikuniyal
+
+# Karthik
+src/q1_personas.py             @KARTHIK_GH
+data/out/q1_personas.csv       @KARTHIK_GH
+
+# Vicky
+src/q2_engine.py               @VICKY_GH
+src/q2_validate.py             @VICKY_GH
+data/out/q2_sims.csv           @VICKY_GH
 
 # Anirudh
-src/q3_metrics.py          @ANIRUDH_GH
-data/out/q3_metrics.csv    @ANIRUDH_GH
-figures/                   @ANIRUDH_GH
+src/q3_metrics.py              @ANIRUDH_GH
+data/out/q3_metrics.csv        @ANIRUDH_GH
+figures/                       @ANIRUDH_GH
 
-# Srihaas
-paper/                     @edwart2cAKE
+# Writing: Avik and Karthik only
+paper/                         @Avikuniyal @KARTHIK_GH
