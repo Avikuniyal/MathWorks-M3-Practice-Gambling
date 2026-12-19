@@ -1,5 +1,7 @@
 > Item numbers match the Priority plan in the team doc: https://claude.ai/artifact/9sy9EEvgP4bTdiFq9FnAKk
 
+> Item numbers match the Priority plan in the team doc: https://claude.ai/artifact/9sy9EEvgP4bTdiFq9FnAKk
+
 # TASKS.md: who does what (Dec 19 practice, 12:45 to 6:30)
 
 Item numbers match the Priority plan in the shared doc. One owner per file.
