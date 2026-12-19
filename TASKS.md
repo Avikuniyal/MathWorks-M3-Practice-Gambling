@@ -13,7 +13,7 @@ CSV exists, read its stub from `data/stubs/`.
 | Vicky | 2.4 bet engine; then 2.8 and 2.7 from Avik's designs | Nothing | `src/q2_engine.py`, `src/q2_validate.py` |
 | Anirudh | 3.1 to 3.5 metrics and every figure | Figure captions only (Karthik edits them) | `src/q3_metrics.py`, `figures/` |
 
-Paper writing: Avik and Karthik write the core sections; Anirudh writes the AI statement and Q3 results; Vicky does structure, references, appendix and checks. Full split in "Paper plan" below.
+Paper writing: Karthik writes the most, then Avik; Anirudh writes the AI statement, Q3 results and sensitivity; Vicky writes the validation section and does structure, references, appendix and checks. Anirudh's text is checked by Karthik, Vicky's by Avik. Full split in "Paper plan" below.
 
 ## Task details, in order
 
@@ -86,10 +86,10 @@ Each Q section uses the same skeleton: restatement, assumptions table (assumptio
 | Q2.3 | Q2 variables table | Vicky (copies from Q2_DECISIONS.md) | p_bettor, segment shares, bets/yr, stake_mult, b, L, M, parlay share, p_win, legs | |
 | Q2.4 | Q2 model | Avik | Participation, segments, stake equation, bet outcomes (edge derivations), calibration of b, Monte Carlo setup | |
 | Q2.5 | Q2 results | Avik | Expected loss and spread per persona, P(finish the year up), one distribution figure (Anirudh) | |
-| Q2.6 | Q2 validation | Avik | V1-V5 table: target, pass band, result, pass/fail, one line on any failure | |
-| Q2.7 | Q2 sensitivity | Avik | Tornado or table: sigma_L 1.6, heavy 68 days, legs 4/6, parlay share 29/35%, stake_mult 1/1.9, offshore case | |
+| Q2.6 | Q2 validation | Vicky (Avik checks wording) | V1-V5 table: target, pass band, result, pass/fail, one line on any failure | |
+| Q2.7 | Q2 sensitivity | Anirudh (Karthik checks wording) | Tornado or table: sigma_L 1.6, heavy 68 days, legs 4/6, parlay share 29/35%, stake_mult 1/1.9, offshore case | |
 | Q2.8 | Kid-picks extension | Avik | Parent persona, w sweep, edge rise (+13% or +31% depending on persona age), pi sweep for the population | |
-| Q2.9 | Q2 strengths and weaknesses | Avik | Limitations list from Q2_DECISIONS.md | |
+| Q2.9 | Q2 strengths and weaknesses | Karthik | Limitations list from Q2_DECISIONS.md | |
 | Q3.1 | Q3 restatement + metric choice | Avik | Why these metrics measure "impact" | 3-4 lines |
 | Q3.2 | Q3 assumptions | Avik | Return rate for lost wealth, horizon, debt-risk definition | |
 | Q3.3 | Q3 metrics defined | Anirudh | 3.1-3.5 metrics with formulas (loss % of DI, debt risk, FV formula, vs entertainment spending, perception gap) | |
@@ -104,14 +104,16 @@ Each Q section uses the same skeleton: restatement, assumptions table (assumptio
 | - | Number check | Vicky | Every number in the text matches the CSV or Q2_DECISIONS.md; list mismatches for the section owner | |
 | - | Final read (swap) | Avik reads Karthik's sections, Karthik reads Avik's | Consistency, length, every claim has a number or source | |
 
-### Writing balance (Avik vs Karthik, rough pages)
-- **Avik (~6.7):** Q2.1, Q2.4 model (2), Q2.5 results (1), Q2.6 validation, Q2.7 sensitivity, Q2.8 kid extension, Q2.9, Q3.1, Q3.2, half the exec summary.
-- **Karthik (~6.3):** section 3, all of Q1 (~3.7), Q2.2 assumptions table (1), Q3.6, conclusion, edits Anirudh's Q3.4, half the exec summary.
-If one of you runs ahead by more than a section, take the next unstarted row from the other's list.
+### Writing balance (rough pages)
+- **Karthik (~6.8):** section 3, all of Q1 (~3.7), Q2.2 assumptions table (1), Q2.9, Q3.6, conclusion, edits Anirudh's Q3.4, half the exec summary.
+- **Avik (~5.0):** Q2.1, Q2.4 model (2), Q2.5 results (1), Q2.8 kid extension, Q3.1, Q3.2, half the exec summary.
+- **Anirudh (~2.5):** AI statement, Q3.3 metrics, Q3.4 results draft, Q3.5 and Q2.7 sensitivity, all captions. Karthik checks his wording.
+- **Vicky (~1):** Q2.6 validation (table + one line per check), variables tables, references, appendix. Avik checks his wording.
+Nothing Anirudh or Vicky writes goes in the paper unchecked.
 
 ### Order today
-1. Now: Avik Q2.1, Q2.4, Q2.8, Q3.1-Q3.2; Karthik Q1 + section 3 + Q2.2; Anirudh section 0 + Q3.3; Vicky Q1.3, Q2.3, references.
-2. When q2_sims.csv is real: Avik Q2.5-Q2.7; Anirudh Q3.4-Q3.5 + figures.
+1. Now: Avik Q2.1, Q2.4, Q2.8, Q3.1-Q3.2; Karthik Q1 + section 3 + Q2.2 + Q2.9; Anirudh section 0 + Q3.3; Vicky Q1.3, Q2.3, references.
+2. When q2_sims.csv is real: Avik Q2.5; Anirudh Q2.7, Q3.4-Q3.5 + figures; Vicky Q2.6.
 3. 4:30: exec summary (Avik + Karthik). Vicky: placement, numbering, number check, TOC.
 
 ## Shared CSV contracts (fixed)
