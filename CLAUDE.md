@@ -1,0 +1,1 @@
+- Read TASKS.md first. Only edit the files listed for the person you're working with.
