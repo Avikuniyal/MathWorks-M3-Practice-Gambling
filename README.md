@@ -12,5 +12,6 @@
 | --- | --- | --- |
 | q1_personas.csv | label, age, sex, salary, state, adults, kids, disposable | Karthik |
 | q2_params.csv | segment, share_of_bettors, bets_per_year, stake_frac_of_di, parlay_share, avg_legs | Avik |
-| q2_sims.csv | label, segment, sim_id, yearly_result | Karthik |
+| q2_sims.csv | label, segment, sim_id, yearly_result | Vicky |
 | q3_metrics.csv | label, segment, metric, value | Anirudh |
+| q2_participation.csv | label, p_bettor | Avik |
