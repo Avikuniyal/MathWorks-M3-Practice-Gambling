@@ -1,0 +1,155 @@
+label,segment,metric,value
+Young single Loudoun VA,occasional,expected_loss,4.2717
+Young single Loudoun VA,occasional,p_debt,0.9999
+Young single Loudoun VA,occasional,lost_wealth_40y,516.024
+Young single Loudoun VA,occasional,pct_of_entertainment,0.2622
+Young single Loudoun VA,monthly,expected_loss,46.0114
+Young single Loudoun VA,monthly,p_debt,0.9989
+Young single Loudoun VA,monthly,lost_wealth_40y,5558.1643
+Young single Loudoun VA,monthly,pct_of_entertainment,2.8245
+Young single Loudoun VA,weekly,expected_loss,174.1215
+Young single Loudoun VA,weekly,p_debt,0.9965
+Young single Loudoun VA,weekly,lost_wealth_40y,21033.8358
+Young single Loudoun VA,weekly,pct_of_entertainment,10.6889
+Young single Loudoun VA,heavy,expected_loss,1195.5663
+Young single Loudoun VA,heavy,p_debt,0.99
+Young single Loudoun VA,heavy,lost_wealth_40y,144424.1383
+Young single Loudoun VA,heavy,pct_of_entertainment,73.3927
+Young single Loudoun VA,all,expected_loss,384.9479
+Young single Loudoun VA,all,p_debt,0.9958
+Young single Loudoun VA,all,lost_wealth_40y,46501.6227
+Young single Loudoun VA,all,pct_of_entertainment,23.6309
+Young single Loudoun VA,all,loss_per_person,81.9554
+Single mom Harris TX,occasional,expected_loss,7.3987
+Single mom Harris TX,occasional,p_debt,0.9998
+Single mom Harris TX,occasional,lost_wealth_40y,893.7663
+Single mom Harris TX,occasional,pct_of_entertainment,0.1866
+Single mom Harris TX,monthly,expected_loss,62.7682
+Single mom Harris TX,monthly,p_debt,0.9989
+Single mom Harris TX,monthly,lost_wealth_40y,7582.3851
+Single mom Harris TX,monthly,pct_of_entertainment,1.5831
+Single mom Harris TX,weekly,expected_loss,291.2824
+Single mom Harris TX,weekly,p_debt,0.9974
+Single mom Harris TX,weekly,lost_wealth_40y,35186.8503
+Single mom Harris TX,weekly,pct_of_entertainment,7.3463
+Single mom Harris TX,heavy,expected_loss,1901.5368
+Single mom Harris TX,heavy,p_debt,0.9916
+Single mom Harris TX,heavy,lost_wealth_40y,229705.214
+Single mom Harris TX,heavy,pct_of_entertainment,47.9581
+Single mom Harris TX,all,expected_loss,454.9706
+Single mom Harris TX,all,p_debt,0.9973
+Single mom Harris TX,all,lost_wealth_40y,54960.3429
+Single mom Harris TX,all,pct_of_entertainment,11.4747
+Single mom Harris TX,all,loss_per_person,32.0754
+Married 2 kids LA CA,occasional,expected_loss,10.3414
+Married 2 kids LA CA,occasional,pct_of_di,0.2014
+Married 2 kids LA CA,occasional,p_debt,0.0
+Married 2 kids LA CA,occasional,lost_wealth_40y,1249.2425
+Married 2 kids LA CA,occasional,pct_of_entertainment,0.254
+Married 2 kids LA CA,monthly,expected_loss,95.2417
+Married 2 kids LA CA,monthly,pct_of_di,1.8548
+Married 2 kids LA CA,monthly,p_debt,0.0019
+Married 2 kids LA CA,monthly,lost_wealth_40y,11505.1775
+Married 2 kids LA CA,monthly,pct_of_entertainment,2.3395
+Married 2 kids LA CA,weekly,expected_loss,447.1844
+Married 2 kids LA CA,weekly,pct_of_di,8.7089
+Married 2 kids LA CA,weekly,p_debt,0.0205
+Married 2 kids LA CA,weekly,lost_wealth_40y,54019.778
+Married 2 kids LA CA,weekly,pct_of_entertainment,10.9846
+Married 2 kids LA CA,heavy,expected_loss,3026.5332
+Married 2 kids LA CA,heavy,pct_of_di,58.9416
+Married 2 kids LA CA,heavy,p_debt,0.1506
+Married 2 kids LA CA,heavy,lost_wealth_40y,365604.5284
+Married 2 kids LA CA,heavy,pct_of_entertainment,74.3437
+Married 2 kids LA CA,all,expected_loss,1031.7949
+Married 2 kids LA CA,all,pct_of_di,20.0942
+Married 2 kids LA CA,all,p_debt,0.05
+Married 2 kids LA CA,all,lost_wealth_40y,124640.589
+Married 2 kids LA CA,all,pct_of_entertainment,25.345
+Married 2 kids LA CA,all,loss_per_person,282.1959
+Rural worker Barbour AL,occasional,expected_loss,6.6101
+Rural worker Barbour AL,occasional,pct_of_di,0.0183
+Rural worker Barbour AL,occasional,p_debt,0.0
+Rural worker Barbour AL,occasional,lost_wealth_40y,798.4943
+Rural worker Barbour AL,occasional,pct_of_entertainment,0.0957
+Rural worker Barbour AL,monthly,expected_loss,65.0434
+Rural worker Barbour AL,monthly,pct_of_di,0.1803
+Rural worker Barbour AL,monthly,p_debt,0.0
+Rural worker Barbour AL,monthly,lost_wealth_40y,7857.2325
+Rural worker Barbour AL,monthly,pct_of_entertainment,0.9414
+Rural worker Barbour AL,weekly,expected_loss,278.9967
+Rural worker Barbour AL,weekly,pct_of_di,0.7736
+Rural worker Barbour AL,weekly,p_debt,0.0001
+Rural worker Barbour AL,weekly,lost_wealth_40y,33702.737
+Rural worker Barbour AL,weekly,pct_of_entertainment,4.0382
+Rural worker Barbour AL,heavy,expected_loss,1704.4674
+Rural worker Barbour AL,heavy,pct_of_di,4.7258
+Rural worker Barbour AL,heavy,p_debt,0.0035
+Rural worker Barbour AL,heavy,lost_wealth_40y,205899.2809
+Rural worker Barbour AL,heavy,pct_of_entertainment,24.6702
+Rural worker Barbour AL,all,expected_loss,594.6889
+Rural worker Barbour AL,all,pct_of_di,1.6488
+Rural worker Barbour AL,all,p_debt,0.001
+Rural worker Barbour AL,all,lost_wealth_40y,71838.28
+Rural worker Barbour AL,all,pct_of_entertainment,8.6075
+Rural worker Barbour AL,all,loss_per_person,162.6474
+Retiree Loudoun VA,occasional,expected_loss,4.9096
+Retiree Loudoun VA,occasional,pct_of_di,0.0187
+Retiree Loudoun VA,occasional,p_debt,0.0
+Retiree Loudoun VA,occasional,lost_wealth_40y,593.0793
+Retiree Loudoun VA,occasional,pct_of_entertainment,0.1417
+Retiree Loudoun VA,monthly,expected_loss,58.3056
+Retiree Loudoun VA,monthly,pct_of_di,0.2222
+Retiree Loudoun VA,monthly,p_debt,0.0001
+Retiree Loudoun VA,monthly,lost_wealth_40y,7043.3034
+Retiree Loudoun VA,monthly,pct_of_entertainment,1.6827
+Retiree Loudoun VA,weekly,expected_loss,212.8744
+Retiree Loudoun VA,weekly,pct_of_di,0.8113
+Retiree Loudoun VA,weekly,p_debt,0.0
+Retiree Loudoun VA,weekly,lost_wealth_40y,25715.1804
+Retiree Loudoun VA,weekly,pct_of_entertainment,6.1436
+Retiree Loudoun VA,heavy,expected_loss,1329.8981
+Retiree Loudoun VA,heavy,pct_of_di,5.0686
+Retiree Loudoun VA,heavy,p_debt,0.0039
+Retiree Loudoun VA,heavy,lost_wealth_40y,160651.3868
+Retiree Loudoun VA,heavy,pct_of_entertainment,38.3809
+Retiree Loudoun VA,all,expected_loss,159.5242
+Retiree Loudoun VA,all,pct_of_di,0.608
+Retiree Loudoun VA,all,p_debt,0.0003
+Retiree Loudoun VA,all,lost_wealth_40y,19270.4829
+Retiree Loudoun VA,all,pct_of_entertainment,4.6039
+Retiree Loudoun VA,all,loss_per_person,0.989
+Parent of teen Cook IL,occasional,expected_loss,13.5452
+Parent of teen Cook IL,occasional,pct_of_di,0.0329
+Parent of teen Cook IL,occasional,p_debt,0.0
+Parent of teen Cook IL,occasional,lost_wealth_40y,1636.2584
+Parent of teen Cook IL,occasional,pct_of_entertainment,0.1961
+Parent of teen Cook IL,monthly,expected_loss,91.9749
+Parent of teen Cook IL,monthly,pct_of_di,0.2235
+Parent of teen Cook IL,monthly,p_debt,0.0
+Parent of teen Cook IL,monthly,lost_wealth_40y,11110.5446
+Parent of teen Cook IL,monthly,pct_of_entertainment,1.3312
+Parent of teen Cook IL,weekly,expected_loss,345.6003
+Parent of teen Cook IL,weekly,pct_of_di,0.8397
+Parent of teen Cook IL,weekly,p_debt,0.0002
+Parent of teen Cook IL,weekly,lost_wealth_40y,41748.4428
+Parent of teen Cook IL,weekly,pct_of_entertainment,5.0022
+Parent of teen Cook IL,heavy,expected_loss,2476.9847
+Parent of teen Cook IL,heavy,pct_of_di,6.0186
+Parent of teen Cook IL,heavy,p_debt,0.0061
+Parent of teen Cook IL,heavy,lost_wealth_40y,299219.187
+Parent of teen Cook IL,heavy,pct_of_entertainment,35.8516
+Parent of teen Cook IL,all,expected_loss,681.9782
+Parent of teen Cook IL,all,pct_of_di,1.6571
+Parent of teen Cook IL,all,p_debt,0.0014
+Parent of teen Cook IL,all,lost_wealth_40y,82382.809
+Parent of teen Cook IL,all,pct_of_entertainment,9.8709
+Parent of teen Cook IL,all,loss_per_person,57.4226
+Parent of teen Cook IL,all,kid_added_loss_w25,53.3205
+Parent of teen Cook IL,all,kid_added_pct_di_w25,0.1296
+Parent of teen Cook IL,all,kid_added_loss_w50,106.641
+Parent of teen Cook IL,all,kid_added_pct_di_w50,0.2591
+Parent of teen Cook IL,all,kid_added_loss_w75,159.9615
+Parent of teen Cook IL,all,kid_added_pct_di_w75,0.3887
+Parent of teen Cook IL,all,kid_added_loss_w100,213.282
+Parent of teen Cook IL,all,kid_added_pct_di_w100,0.5182
