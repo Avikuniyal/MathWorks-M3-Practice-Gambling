@@ -1,0 +1,4 @@
+segment,share_of_bettors,bets_per_year,stake_frac_of_di,parlay_share,avg_legs
+casual,0.38,30,0.002,0.3,3
+regular,0.39,75,0.003,0.3,3
+heavy,0.23,200,0.005,0.4,4

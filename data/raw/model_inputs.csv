@@ -1,0 +1,57 @@
+parameter,value,unit,used_for,source,url
+fed_std_deduction_single_2026,16100,USD,Q1 tax,IRS Rev. Proc. 2025-32 via IRS newsroom,https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill
+fed_std_deduction_mfj_2026,32200,USD,Q1 tax,IRS Rev. Proc. 2025-32 via IRS newsroom,https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill
+fed_std_deduction_hoh_2026,24150,USD,Q1 tax,IRS Rev. Proc. 2025-32 via IRS newsroom,https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill
+fed_bracket_single_10pct_top,12400,USD taxable income,Q1 tax,Tax Foundation Table 1 (Rev. Proc. 2025-32),https://taxfoundation.org/data/all/federal/2026-tax-brackets/
+fed_bracket_single_12pct_top,50400,USD taxable income,Q1 tax,Tax Foundation Table 1 (Rev. Proc. 2025-32),https://taxfoundation.org/data/all/federal/2026-tax-brackets/
+fed_bracket_single_22pct_top,105700,USD taxable income,Q1 tax,Tax Foundation Table 1 (Rev. Proc. 2025-32),https://taxfoundation.org/data/all/federal/2026-tax-brackets/
+fed_bracket_single_24pct_top,201775,USD taxable income,Q1 tax,Tax Foundation Table 1 (Rev. Proc. 2025-32),https://taxfoundation.org/data/all/federal/2026-tax-brackets/
+fed_bracket_single_32pct_top,256225,USD taxable income,Q1 tax,Tax Foundation Table 1 (Rev. Proc. 2025-32),https://taxfoundation.org/data/all/federal/2026-tax-brackets/
+fed_bracket_single_35pct_top,640600,USD taxable income,Q1 tax,Tax Foundation Table 1 (Rev. Proc. 2025-32),https://taxfoundation.org/data/all/federal/2026-tax-brackets/
+fed_bracket_mfj_10pct_top,24800,USD taxable income,Q1 tax,Tax Foundation Table 1 (Rev. Proc. 2025-32),https://taxfoundation.org/data/all/federal/2026-tax-brackets/
+fed_bracket_mfj_12pct_top,100800,USD taxable income,Q1 tax,Tax Foundation Table 1 (Rev. Proc. 2025-32),https://taxfoundation.org/data/all/federal/2026-tax-brackets/
+fed_bracket_mfj_22pct_top,211400,USD taxable income,Q1 tax,Tax Foundation Table 1 (Rev. Proc. 2025-32),https://taxfoundation.org/data/all/federal/2026-tax-brackets/
+fed_bracket_mfj_24pct_top,403550,USD taxable income,Q1 tax,Tax Foundation Table 1 (Rev. Proc. 2025-32),https://taxfoundation.org/data/all/federal/2026-tax-brackets/
+fed_bracket_mfj_32pct_top,512450,USD taxable income,Q1 tax,Tax Foundation Table 1 (Rev. Proc. 2025-32),https://taxfoundation.org/data/all/federal/2026-tax-brackets/
+fed_bracket_mfj_35pct_top,768700,USD taxable income,Q1 tax,Tax Foundation Table 1 (Rev. Proc. 2025-32),https://taxfoundation.org/data/all/federal/2026-tax-brackets/
+social_security_rate_employee,0.062,fraction of wages,Q1 tax,SSA contribution and benefit base,https://www.ssa.gov/OACT/COLA/cbb.html
+social_security_wage_base_2026,184500,USD,Q1 tax,SSA contribution and benefit base,https://www.ssa.gov/OACT/COLA/cbb.html
+medicare_rate_employee,0.0145,fraction of wages (no cap),Q1 tax,SSA contribution and benefit base,https://www.ssa.gov/OACT/COLA/cbb.html
+us_sports_betting_handle_2025,166.94e9,USD,Q2 calibration,American Gaming Association,https://www.americangaming.org/commercial-gaming-revenue-hits-78-7-billion-in-2025-driving-record-18-1-billion/
+us_sports_betting_revenue_2025,16.96e9,USD,Q2 calibration target (= bettors' net losses),American Gaming Association,https://www.americangaming.org/commercial-gaming-revenue-hits-78-7-billion-in-2025-driving-record-18-1-billion/
+us_hold_2025_derived,0.1016,fraction,Q2 check,revenue / handle (computed),
+parlay_share_of_handle,0.292,fraction,Q2 bet mix,InGame six-state analysis May-Aug 2025,https://www.ingame.com/?p=36708
+parlay_hold_illinois_2025ytd,0.1771,fraction,Q2 bet edge,InGame 2025 review,https://www.ingame.com/?p=40653
+parlay_hold_newjersey_2025ytd,0.1869,fraction,Q2 bet edge,InGame 2025 review,https://www.ingame.com/?p=40653
+straight_hold_theoretical_minus110,0.0455,fraction,Q2 bet edge,derived: expected loss per $1 at -110 with p=0.5 is 1 - 0.5*(1 + 100/110),
+siena_account_total,0.27,share of U.S. adults,Q2 participation,Siena/St. Bonaventure ASFS 2026 crosstabs Q29,https://sri.siena.edu/wp-content/uploads/2026/04/ASFS2026-Crosstabs-Release-2-Sports-Betting.pdf
+siena_account_male,0.39,share,Q2 participation,ASFS 2026 Q29,https://sri.siena.edu/wp-content/uploads/2026/04/ASFS2026-Crosstabs-Release-2-Sports-Betting.pdf
+siena_account_female,0.16,share,Q2 participation,ASFS 2026 Q29,https://sri.siena.edu/wp-content/uploads/2026/04/ASFS2026-Crosstabs-Release-2-Sports-Betting.pdf
+siena_account_age18_34,0.38,share,Q2 participation,ASFS 2026 Q29,https://sri.siena.edu/wp-content/uploads/2026/04/ASFS2026-Crosstabs-Release-2-Sports-Betting.pdf
+siena_account_age35_49,0.46,share,Q2 participation,ASFS 2026 Q29,https://sri.siena.edu/wp-content/uploads/2026/04/ASFS2026-Crosstabs-Release-2-Sports-Betting.pdf
+siena_account_age50_64,0.16,share,Q2 participation,ASFS 2026 Q29,https://sri.siena.edu/wp-content/uploads/2026/04/ASFS2026-Crosstabs-Release-2-Sports-Betting.pdf
+siena_account_age65plus,0.04,share,Q2 participation,ASFS 2026 Q29,https://sri.siena.edu/wp-content/uploads/2026/04/ASFS2026-Crosstabs-Release-2-Sports-Betting.pdf
+siena_placed_bet_given_account_total,0.83,share of account holders,Q2 participation,ASFS 2026 Q35,https://sri.siena.edu/wp-content/uploads/2026/04/ASFS2026-Crosstabs-Release-2-Sports-Betting.pdf
+siena_placed_bet_given_account_male,0.88,share,Q2 participation,ASFS 2026 Q35,https://sri.siena.edu/wp-content/uploads/2026/04/ASFS2026-Crosstabs-Release-2-Sports-Betting.pdf
+siena_placed_bet_given_account_female,0.71,share,Q2 participation,ASFS 2026 Q35,https://sri.siena.edu/wp-content/uploads/2026/04/ASFS2026-Crosstabs-Release-2-Sports-Betting.pdf
+siena_placed_bet_given_account_age18_34,0.82,share,Q2 participation,ASFS 2026 Q35,https://sri.siena.edu/wp-content/uploads/2026/04/ASFS2026-Crosstabs-Release-2-Sports-Betting.pdf
+siena_placed_bet_given_account_age35_49,0.87,share,Q2 participation,ASFS 2026 Q35,https://sri.siena.edu/wp-content/uploads/2026/04/ASFS2026-Crosstabs-Release-2-Sports-Betting.pdf
+siena_placed_bet_given_account_age50_64,0.77,share,Q2 participation,ASFS 2026 Q35,https://sri.siena.edu/wp-content/uploads/2026/04/ASFS2026-Crosstabs-Release-2-Sports-Betting.pdf
+siena_placed_bet_given_account_age65plus,0.69,share,Q2 participation,ASFS 2026 Q35,https://sri.siena.edu/wp-content/uploads/2026/04/ASFS2026-Crosstabs-Release-2-Sports-Betting.pdf
+siena_freq_3plus_per_week,0.23,share of bettors,Q2 frequency segments,ASFS 2026 Q36,https://sri.siena.edu/wp-content/uploads/2026/04/ASFS2026-Crosstabs-Release-2-Sports-Betting.pdf
+siena_freq_1to2_per_week,0.39,share of bettors,Q2 frequency segments,ASFS 2026 Q36,https://sri.siena.edu/wp-content/uploads/2026/04/ASFS2026-Crosstabs-Release-2-Sports-Betting.pdf
+siena_freq_few_per_month,0.20,share of bettors,Q2 frequency segments,ASFS 2026 Q36,https://sri.siena.edu/wp-content/uploads/2026/04/ASFS2026-Crosstabs-Release-2-Sports-Betting.pdf
+siena_freq_once_in_a_while,0.18,share of bettors,Q2 frequency segments,ASFS 2026 Q36,https://sri.siena.edu/wp-content/uploads/2026/04/ASFS2026-Crosstabs-Release-2-Sports-Betting.pdf
+siena_self_report_win_more_than_lose,0.39,share of bettors,Q3 perception vs reality,ASFS 2026 Q37,https://sri.siena.edu/wp-content/uploads/2026/04/ASFS2026-Crosstabs-Release-2-Sports-Betting.pdf
+ma_heavy_bettor_share,0.061,share of bettors (bet at least daily),Q2 validation,Bloomberg via CDC Gaming,https://cdcgaming.com/brief/bloomberg-analysis-of-massachusetts-sports-betting-spending-leaves-a-lot-unanswered/
+ma_heavy_bettor_share_of_losses,0.513,share of net losses,Q2 validation,Bloomberg via CDC Gaming,https://cdcgaming.com/brief/bloomberg-analysis-of-massachusetts-sports-betting-spending-leaves-a-lot-unanswered/
+ma_heavy_loss_per_person_year1,12215,USD (1.82M / 149),Q2 validation,computed from Bloomberg via CDC Gaming,https://cdcgaming.com/brief/bloomberg-analysis-of-massachusetts-sports-betting-spending-leaves-a-lot-unanswered/
+ma_casual_loss_per_person_year1,755,USD (1.73M / 2292),Q2 validation,computed from Bloomberg via CDC Gaming,https://cdcgaming.com/brief/bloomberg-analysis-of-massachusetts-sports-betting-spending-leaves-a-lot-unanswered/
+uk_top1pct_share_of_betting_revenue,0.364,share,Q2 validation,NatCen/GambleAware via iGaming Business,https://igamingbusiness.com/?p=83795
+uk_youth_parent_account_with_permission,0.31,share of 11-17 year olds (ever),A7 delegated betting,UK Gambling Commission Young People and Gambling 2025,https://www.gamblingcommission.gov.uk/report/young-people-and-gambling-2025-official-statistics/ypg-2025-gambling-activities-and-gaming-online-gambling
+uk_youth_parent_account_without_permission,0.07,share of 11-17 year olds (ever),A7 delegated betting,UK Gambling Commission Young People and Gambling 2025,https://www.gamblingcommission.gov.uk/report/young-people-and-gambling-2025-official-statistics/ypg-2025-gambling-activities-and-gaming-online-gambling
+us_parents_wouldnt_know_teen_bets,0.1667,share of parents of teens (1 in 6),A7 delegated betting,C.S. Mott Children's Hospital National Poll,https://mottpoll.org/sites/default/files/documents/012224_OnlineBetting.pdf
+sp500_nominal_return_1928_2024,0.0994,annual,Q3 lost wealth,Damodaran (NYU) via A Wealth of Common Sense,https://awealthofcommonsense.com/?p=60171
+inflation_1928_2024_approx,0.03,annual,Q3 lost wealth (real return ~7%),Damodaran (NYU) via A Wealth of Common Sense,https://awealthofcommonsense.com/?p=60171
+shed_cover_400_with_cash_2025,0.63,share of adults,Q3 debt risk context,Federal Reserve SHED 2025,https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-executive-summary.htm
+shed_cannot_pay_400_any_means_2025,0.12,share of adults,Q3 debt risk context,Federal Reserve SHED 2025,https://www.federalreserve.gov/publications/2026-economic-well-being-of-us-households-in-2025-savings-investments.htm

@@ -1,0 +1,11 @@
+item,All consumer units,Lowest 20 percent,Second 20 percent,Third 20 percent,Fourth 20 percent,Highest 20 percent
+People,2.4,1.5,2.1,2.5,2.9,3.2
+Children under 18,0.5,0.2,0.4,0.6,0.7,0.8
+Income before taxes,110847.0,18125.0,46080.0,78584.0,126349.0,286188.0
+Food at home,6491.0,3600.0,5079.0,6002.0,7504.0,10308.0
+Food away from home,4142.0,1556.0,2389.0,3699.0,4999.0,8108.0
+Shelter,17626.0,10369.0,12689.0,15619.0,18565.0,30968.0
+"Utilities, fuels, and public services",4931.0,3134.0,4308.0,4797.0,5630.0,6807.0
+Transportation,13492.0,5802.0,8073.0,12265.0,16203.0,25206.0
+Healthcare,6470.0,3949.0,4994.0,6099.0,7429.0,9910.0
+Entertainment,4084.0,1635.0,2121.0,2743.0,4677.0,9282.0
