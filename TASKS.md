@@ -67,7 +67,13 @@ All final, with sources, in `docs/Q2_DECISIONS.md`.
 
 ## Paper plan (section by section, in paper order)
 Write in the shared doc. Every number comes from `docs/Q2_DECISIONS.md` or a CSV in `data/out/`, never from memory.
-Each Q section uses the same skeleton: restatement, assumptions table (assumption + justification + source), variables table, model, results, validation, sensitivity, strengths and weaknesses.
+Structure copied from the 2025 and 2026 champion papers. Each question uses the same skeleton: Defining the Problem, Assumptions, Variables and Parameters, Model Development, Results, Discussion, Sensitivity Analysis and Validation, Strengths, Weaknesses and Refinement.
+- **Assumptions are a numbered list (A1, A2, ... running through the whole paper), each followed by its justification and citation.** Not a table. Both champions did it this way.
+- **Variables table per question:** symbol, definition, unit, value.
+- **Link the questions explicitly.** Q2 uses Q1's personas and income; Q3 uses Q2's losses and Q1's disposable income. Judges said in 2025 that treating the questions as independent hurt papers.
+- **Sensitivity:** perturb each key parameter (5-10% is standard, plus our named alternatives) and say which one moves the answer most.
+- **Format rules (official):** main body 20 pages max (cover, AI statement, exec summary, contents, references and appendix don't count; going over = no scholarships). At least 11 pt, 1-inch margins, header "Team #___, page x of y", no names or school, single PDF under 10 MB. Order: cover, AI statement (under 1 page), exec summary (1 page, minimal technical language), contents, body, references, appendices.
+- **Page budget for the 20-page body:** Q1 ~5, Q2 ~8, Q3 ~5, conclusion ~1, 1 spare.
 
 | # | Section | Owner | What goes in it | Length |
 | --- | --- | --- | --- | --- |
@@ -76,16 +82,18 @@ Each Q section uses the same skeleton: restatement, assumptions table (assumptio
 | 2 | Table of contents | Vicky | Headings + page numbers, updated at the end | |
 | 3 | Global definitions and assumptions | Karthik | Disposable vs discretionary income (prompt means discretionary); "bettor" = past-year legal online bettor; year = 2025 dollars; personas listed once | half page |
 | Q1.1 | Q1 restatement | Karthik | What "disposable income" means here and what the model outputs | 3-4 lines |
-| Q1.2 | Q1 assumptions table | Karthik | Tax rules, BLS essentials, OECD equivalence scale, elasticity, each with a source | |
+| Q1.2 | Q1 assumptions (A1...) | Karthik | Tax rules, BLS essentials, OECD equivalence scale, elasticity; each with justification + citation | |
 | Q1.3 | Q1 variables table | Vicky (copies from Karthik's code) | Symbol, meaning, units | |
 | Q1.4 | Q1 model | Karthik | Tax function, essentials by age, equivalence scale formula, elasticity fit (equations shown) | |
 | Q1.5 | Q1 results | Karthik | Persona table + one figure (Anirudh) | |
-| Q1.6-1.8 | Q1 validation, sensitivity, strengths/weaknesses | Karthik | Equivalized check vs BLS; what moves the answer most | |
+| Q1.6 | Q1 discussion | Karthik | What the persona results mean; which inputs drive disposable income; how Q2 uses them | |
+| Q1.7-1.8 | Q1 sensitivity + validation, strengths/weaknesses/refinement | Karthik | Equivalized check vs BLS; what moves the answer most | |
 | Q2.1 | Q2 restatement | Avik | Yearly gain or loss for one person from demographics and risk tolerance; "risk tolerance" = frequency segment + stake spread | 3-4 lines |
-| Q2.2 | Q2 assumptions table | Karthik | Decisions 1-11 from Q2_DECISIONS.md, one row each: assumption, justification, source | |
+| Q2.2 | Q2 assumptions (continue numbering) | Karthik | Decisions 1-11 from Q2_DECISIONS.md, one row each: assumption, justification, source | |
 | Q2.3 | Q2 variables table | Vicky (copies from Q2_DECISIONS.md) | p_bettor, segment shares, bets/yr, stake_mult, b, L, M, parlay share, p_win, legs | |
 | Q2.4 | Q2 model | Avik | Participation, segments, stake equation, bet outcomes (edge derivations), calibration of b, Monte Carlo setup | |
 | Q2.5 | Q2 results | Avik | Expected loss and spread per persona, P(finish the year up), one distribution figure (Anirudh) | |
+| Q2.5b | Q2 discussion | Avik | What drives a person's loss (frequency, stake, parlay share); why most bettors lose and about 1 in 4 end up | |
 | Q2.6 | Q2 validation | Vicky (Avik checks wording) | V1-V5 table: target, pass band, result, pass/fail, one line on any failure | |
 | Q2.7 | Q2 sensitivity | Anirudh | Tornado or table: sigma_L 1.6, heavy 68 days, legs 4/6, parlay share 29/35%, stake_mult 1/1.9, offshore case | |
 | Q2.8 | Kid-picks extension | Avik | Parent persona, w sweep, edge rise (+13% or +31% depending on persona age), pi sweep for the population | |
@@ -94,9 +102,10 @@ Each Q section uses the same skeleton: restatement, assumptions table (assumptio
 | Q3.2 | Q3 assumptions | Vicky (Avik checks wording) | Return rate for lost wealth, horizon, debt-risk definition | |
 | Q3.3 | Q3 metrics defined | Anirudh | 3.1-3.5 metrics with formulas (loss % of DI, debt risk, FV formula, vs entertainment spending, perception gap) | |
 | Q3.4 | Q3 results | Anirudh | Numbers from q3_metrics.csv, figures + captions | |
+| Q3.4b | Q3 discussion | Anirudh | Who is hit hardest and why; perception gap | |
 | Q3.5 | Q3 sensitivity | Anirudh | r and horizon for lost wealth; offshore case | |
 | Q3.6 | Q3 strengths and weaknesses | Karthik | | |
-| 4 | Conclusion | Karthik | What the three answers say together, 1 paragraph | |
+| 4 | Conclusion | Karthik | Summary of the three answers + Further studies (what we'd do with more time/data) | ~1 page |
 | 5 | References | Vicky | Every url in model_inputs.csv + Q2_DECISIONS.md sources, one consistent style, numbered in order of first use | |
 | 6 | Code appendix | Vicky | Each src file, labeled | |
 | - | All figures and their captions | Anirudh | Every figure: number, title, axis units, one-sentence caption saying what to notice | |
